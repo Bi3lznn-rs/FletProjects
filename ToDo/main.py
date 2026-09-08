@@ -12,20 +12,17 @@ class Tarefa(ft.Row):
         super().__init__()
         self.on_delete = on_delete
 
-        # Texto da tarefa
         self.texto = ft.Text(
             value=descricao,
             size=16,
             expand=True,
         )
 
-        # Checkbox que indica se a tarefa foi concluída
         self.checkbox = ft.Checkbox(
             value=False,
             on_change=self.status_changed,
         )
 
-        # Botão para remover a tarefa (extra)
         self.btn_delete = ft.IconButton(
             icon=ft.Icons.DELETE_OUTLINE,
             tooltip="Remover tarefa",
@@ -71,14 +68,12 @@ def main(page: ft.Page):
         text_align=ft.TextAlign.CENTER,
     )
 
-    # Lista contendo todas as tarefas criadas
     lista_tarefas = ft.Column(
         spacing=5,
         scroll=ft.ScrollMode.AUTO,
         expand=True,
     )
 
-    # Campo de texto que recebe a descrição da tarefa
     campo_tarefa = ft.TextField(
         label="Descrição da tarefa",
         hint_text="Ex: Passear com o cachorro",
@@ -99,14 +94,11 @@ def main(page: ft.Page):
             campo_tarefa.focus()
             page.update()
         else:
-            # Não insere tarefa vazia, apenas devolve o foco ao campo
             campo_tarefa.focus()
             page.update()
 
-    # Enter no campo também adiciona a tarefa
     campo_tarefa.on_submit = adicionar_tarefa
 
-    # Botão que captura o texto e insere na lista como objeto "tarefa"
     btn_adicionar = ft.ElevatedButton(
         "Adicionar",
         icon=ft.Icons.ADD,
