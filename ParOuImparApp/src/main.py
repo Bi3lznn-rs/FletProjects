@@ -17,7 +17,7 @@ def main(page: ft.Page):
             else:
                 output_txt.value = (f'{int_value} é Impar')
                 
-            output_col.controls.append(output_txt)
+            output_col.controls.insert(0, output_txt)
             
         except ValueError:
             if (value.strip() == ''):
@@ -40,7 +40,8 @@ def main(page: ft.Page):
     
     input_txt = ft.TextField(
         expand = True,
-        hint_text = 'Digite um número inteiro...'
+        hint_text = 'Digite um número inteiro...',
+        on_submit= on_click_send
     )
     
     input_btn = ft.IconButton(
